@@ -91,7 +91,7 @@
                             class="rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900">
                         <span class="text-sm text-zinc-600">Remember me</span>
                     </label>
-                    <a href="#" class="text-sm font-medium text-zinc-900 hover:text-zinc-700">Forgot password?</a>
+                    <a href="{{ route('password.request') }}" class="text-sm font-medium text-zinc-900 hover:text-zinc-700">Forgot password?</a>
                 </div>
 
                 <button type="submit"
