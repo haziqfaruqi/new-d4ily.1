@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order History - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -52,13 +53,13 @@
 </head>
 @include('partials.navigation')
 
-    <div class="min-h-screen bg-gradient-to-br from-slate-50 to-white">
+    <div class="min-h-screen gradient-paper">
         <div class="mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
             <!-- Header Section -->
             <div class="text-center mb-12">
                 <h1 class="text-4xl font-bold text-zinc-900 mb-4">Order History</h1>
                 <p class="text-lg text-zinc-600">Track and manage your purchases</p>
-                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-purple-700 mx-auto mt-6 rounded-full"></div>
+                <div class="w-20 h-1 gradient-red mx-auto mt-6 rounded-full"></div>
             </div>
 
             <!-- Stats Cards -->
@@ -109,8 +110,8 @@
                             <div class="p-8">
                                 <div class="flex items-start justify-between mb-6">
                                     <div class="flex items-center gap-4">
-                                        <div class="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center">
-                                            <i data-lucide="package" class="w-6 h-6 text-purple-600"></i>
+                                        <div class="w-12 h-12 gradient-mist rounded-xl flex items-center justify-center">
+                                            <i data-lucide="package" class="w-6 h-6"></i>
                                         </div>
                                         <div>
                                             <h3 class="text-xl font-bold text-zinc-900">Order #{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}</h3>
@@ -162,7 +163,7 @@
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-zinc-100">
                                     <div class="flex items-center gap-4 flex-wrap">
                                         <a href="{{ route('order.confirmation', $order->id) }}"
-                                           class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white text-sm font-medium rounded-lg hover:from-indigo-700 hover:to-indigo-800 transition-all shadow-sm">
+                                           class="inline-flex items-center gap-2 px-4 py-2 gradient-red text-white text-sm font-medium rounded-lg transition-all shadow-sm">
                                             <i data-lucide="eye" class="w-4 h-4"></i>
                                             View Details
                                         </a>
@@ -217,13 +218,13 @@
             @else
                 <!-- Empty State -->
                 <div class="text-center py-24">
-                    <div class="w-24 h-24 mx-auto mb-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center">
-                        <i data-lucide="shopping-cart" class="w-12 h-12 text-purple-600"></i>
+                    <div class="w-24 h-24 mx-auto mb-8 gradient-mist rounded-full flex items-center justify-center">
+                        <i data-lucide="shopping-cart" class="w-12 h-12"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-zinc-900 mb-4">No orders yet</h2>
                     <p class="text-lg text-zinc-600 mb-8 max-w-md mx-auto">You haven't placed any orders yet. Start shopping and discover amazing vintage items!</p>
                     <a href="{{ route('shop.index') }}"
-                       class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-medium rounded-xl hover:from-purple-700 hover:to-purple-800 transition-all shadow-lg">
+                       class="inline-flex items-center gap-2 px-8 py-3 gradient-red text-white font-medium rounded-xl transition-all shadow-lg">
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                         Start Shopping
                     </a>

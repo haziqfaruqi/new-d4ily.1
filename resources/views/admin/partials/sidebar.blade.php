@@ -1,4 +1,4 @@
-<aside class="w-64 flex flex-col" style="background: linear-gradient(180deg, #a6af89 0%, #d5fdff 100%);">
+<aside class="w-64 flex flex-col gradient-sidebar">
     <!-- Logo Section -->
     <div class="h-20 flex items-center px-6 border-b border-white/20">
         <img src="{{ asset('logo/logo.png') }}" alt="d4ily.1" class="h-10 w-auto mr-3">
@@ -65,8 +65,7 @@
         <div class="bg-white/40 backdrop-blur rounded-2xl p-4 shadow-lg">
             <div class="flex items-center gap-3">
                 <div
-                    class="h-12 w-12 rounded-xl flex items-center justify-center text-sm font-bold text-white shadow-lg"
-                    style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                    class="h-12 w-12 rounded-xl flex items-center justify-center text-sm font-bold text-white shadow-lg gradient-red">
                     {{ substr(auth()->user()->name, 0, 1) }}
                 </div>
                 <div class="flex-1 min-w-0">

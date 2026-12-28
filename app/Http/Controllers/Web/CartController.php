@@ -259,12 +259,12 @@ class CartController extends Controller
                     'bill_name' => 'Order #' . $order->id,
                     'bill_description' => 'Payment for your order at Vintage Thrift Shop',
                     'bill_price' => $priceInSen,
-                    'bill_email' => auth()->user()->email ?? 'customer@example.com',
-                    'bill_phone' => auth()->user()->phone ?? '60123456789',
+                    'bill_email' => auth()->user()->email,
+                    'bill_phone' => preg_replace('/\D+/', '', $shippingAddressData['phone']),
                     'bill_amount' => $priceInSen, // The actual amount in sen (cents)
                     'bill_content_email' => "Thank you for your purchase! Order #" . $order->id,
                     'bill_reference_no' => $order->id,
-                    'bill_to' => auth()->user()->name ?? 'Customer',
+                    'bill_to' => $shippingAddressData['name'],
                     'order_id' => $order->id // Pass order ID for return URL
                 ];
 

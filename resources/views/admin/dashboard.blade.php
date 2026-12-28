@@ -8,6 +8,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -22,7 +23,7 @@
         @include('admin.partials.sidebar', ['active' => 'dashboard'])
 
         <main class="flex-1 overflow-auto">
-            <header class="relative overflow-hidden px-8 py-8" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+            <header class="relative overflow-hidden px-8 py-8 gradient-forest">
                 <!-- Decorative Elements -->
                 <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                 <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
@@ -31,7 +32,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div class="flex items-center gap-3 mb-2">
-                                <div class="px-3 py-1 bg-white/30 backdrop-blur rounded-full">
+                                <div class="px-3 py-1 bg-white/10 backdrop-blur rounded-full">
                                     <span class="text-xs font-bold text-white">COMMAND CENTER</span>
                                 </div>
                                 <div class="flex items-center gap-1">
@@ -54,7 +55,7 @@
             <div class="p-8">
                 <!-- Statistics Cards with Brand Colors -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform gradient-red">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                         <div class="relative z-10">
                             <div class="flex items-center justify-between mb-4">
@@ -64,14 +65,14 @@
                                 </div>
                             </div>
                             <p class="text-4xl font-extrabold text-white">RM{{ number_format($stats['total_revenue'], 2) }}</p>
-                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1">
+                            <p class="text-xs text-white/90 mt-2 flex items-center gap-1">
                                 <i data-lucide="trending-up" class="w-3 h-3"></i>
                                 Lifetime earnings
                             </p>
                         </div>
                     </div>
 
-                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #a6af89 0%, #8a966d 100%);">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform gradient-sage">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                         <div class="relative z-10">
                             <div class="flex items-center justify-between mb-4">
@@ -81,14 +82,14 @@
                                 </div>
                             </div>
                             <p class="text-4xl font-extrabold text-white">{{ $stats['active_orders'] }}</p>
-                            <p class="text-xs text-white/80 mt-2 flex items-center gap-1">
+                            <p class="text-xs text-white/90 mt-2 flex items-center gap-1">
                                 <i data-lucide="clock" class="w-3 h-3"></i>
                                 Pending & processing
                             </p>
                         </div>
                     </div>
 
-                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #d5fdff 0%, #b8e5f5 100%);">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform gradient-cream">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                         <div class="relative z-10">
                             <div class="flex items-center justify-between mb-4">
@@ -98,14 +99,14 @@
                                 </div>
                             </div>
                             <p class="text-4xl font-extrabold" style="color: #292524;">{{ $stats['total_products'] }}</p>
-                            <p class="text-xs text-stone-600/80 mt-2 flex items-center gap-1">
+                            <p class="text-xs text-stone-600 mt-2 flex items-center gap-1">
                                 <i data-lucide="box" class="w-3 h-3"></i>
                                 In inventory
                             </p>
                         </div>
                     </div>
 
-                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform bg-gradient-to-br from-stone-800 to-stone-900">
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl p-6 hover:scale-105 transition-transform gradient-charcoal">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                         <div class="relative z-10">
                             <div class="flex items-center justify-between mb-4">
@@ -125,7 +126,7 @@
 
                 <!-- Recent Orders Table -->
                 <div class="bg-white rounded-2xl border border-zinc-200 shadow-lg overflow-hidden">
-                    <div class="px-6 py-5 border-b border-zinc-200 flex items-center justify-between" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                    <div class="px-6 py-5 border-b border-zinc-200 flex items-center justify-between gradient-mist">
                         <div class="flex items-center gap-3">
                             <div class="p-2 bg-white/30 rounded-lg backdrop-blur">
                                 <i data-lucide="shopping-bag" class="w-5 h-5 text-stone-800"></i>
@@ -139,7 +140,7 @@
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
-                            <thead class="bg-gradient-to-r from-zinc-50 to-[#fafaf9]">
+                            <thead class="gradient-paper">
                                 <tr>
                                     <th class="px-6 py-4 text-left font-bold text-zinc-700">Order ID</th>
                                     <th class="px-6 py-4 text-left font-bold text-zinc-700">Customer</th>
@@ -150,14 +151,13 @@
                             </thead>
                             <tbody class="divide-y divide-zinc-100">
                                 @forelse($stats['recent_orders'] as $order)
-                                    <tr class="hover:bg-gradient-to-r hover:from-[#fafaf9] hover:to-transparent transition-all">
+                                    <tr class="gradient-row transition-all">
                                         <td class="px-6 py-4">
                                             <span class="font-mono font-bold" style="color: #c53131;">#{{ $order->id }}</span>
                                         </td>
                                         <td class="px-6 py-4">
                                             <div class="flex items-center gap-3">
-                                                <div class="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                                                    style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                                                <div class="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold text-white gradient-sage">
                                                     {{ substr($order->user->name, 0, 1) }}
                                                 </div>
                                                 <span class="font-semibold text-zinc-900">{{ $order->user->name }}</span>
@@ -197,11 +197,11 @@
                                     <tr>
                                         <td colspan="5" class="px-6 py-12 text-center">
                                             <div class="flex flex-col items-center gap-3">
-                                                <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                                                <div class="w-16 h-16 rounded-full flex items-center justify-center gradient-sage">
                                                     <i data-lucide="shopping-bag" class="w-8 h-8 text-white"></i>
                                                 </div>
-                                                <p class="text-zinc-500 font-medium">No recent orders</p>
-                                                <p class="text-xs text-zinc-400">Orders will appear here once customers start shopping</p>
+                                                <p class="text-zinc-700 font-medium">No recent orders</p>
+                                                <p class="text-xs text-zinc-500">Orders will appear here once customers start shopping</p>
                                             </div>
                                         </td>
                                     </tr>

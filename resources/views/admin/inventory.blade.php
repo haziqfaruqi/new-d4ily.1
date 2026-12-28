@@ -8,6 +8,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -20,7 +21,7 @@
 
         <!-- Main Content -->
         <main class="flex-1 overflow-auto">
-            <header class="relative overflow-hidden px-8 py-8" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+            <header class="relative overflow-hidden px-8 py-8 gradient-forest">
                 <!-- Decorative Elements -->
                 <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                 <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
@@ -29,7 +30,7 @@
                     <div class="flex items-center justify-between">
                         <div class="max-w-2xl">
                             <div class="flex items-center gap-3 mb-2">
-                                <div class="px-3 py-1 bg-white/30 backdrop-blur rounded-full">
+                                <div class="px-3 py-1 bg-white/10 backdrop-blur rounded-full">
                                     <span class="text-xs font-bold text-white">INVENTORY HUB</span>
                                 </div>
                                 <div class="flex items-center gap-1">
@@ -43,17 +44,17 @@
                         <div class="hidden lg:flex items-center gap-4">
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">{{ $stats['total_products'] }}</p>
-                                <p class="text-xs text-white/70">Total</p>
+                                <p class="text-xs text-white">Total</p>
                             </div>
                             <div class="w-px h-12 bg-white/30"></div>
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">{{ $stats['available_products'] }}</p>
-                                <p class="text-xs text-white/70">Available</p>
+                                <p class="text-xs text-white">Available</p>
                             </div>
                             <div class="w-px h-12 bg-white/30"></div>
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">{{ $stats['sold_products'] }}</p>
-                                <p class="text-xs text-white/70">Sold</p>
+                                <p class="text-xs text-white">Sold</p>
                             </div>
                         </div>
                     </div>

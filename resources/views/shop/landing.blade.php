@@ -7,22 +7,12 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-        }
-
-        .hero-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .hover-lift {
@@ -48,21 +38,12 @@
     @include('partials.navigation')
 
     <!-- Hero Section -->
-    <section class="relative w-full py-20 sm:py-32 border-t-[12px] border-dashed border-[#c53131] text-stone-800" style="
-        background-color: #CBBFA2;
-        background-image: repeating-linear-gradient(
-        90deg,
-        #a6af89 0px,
-        #a6af89 40px,
-        #d5fdff 40px,
-        #d5fdff 100px
-        );
-    ">
+    <section class="relative w-full py-20 sm:py-32 border-t-[12px] border-dashed border-[#c53131] text-stone-800 hero-pattern">
         <div class="relative z-10 px-6 sm:px-8 lg:px-12">
             <div class="max-w-4xl mx-auto text-center">
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
                     Sustainable Style,<br>
-                    <span style="color: #c53131;">Rediscovered</span>
+                    <span style="color: #982632;">Rediscovered</span>
                 </h1>
                 <p class="text-xl sm:text-2xl mb-8 max-w-3xl mx-auto text-stone-700">
                     Discover unique vintage treasures and give pre-loved fashion a new life.
@@ -137,58 +118,58 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
                 <a href="{{ route('shop.index', ['category' => 1]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-amber-100 to-amber-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="jacket" class="w-10 h-10 text-amber-700 mb-3"></i>
-                        <h3 class="font-semibold text-amber-900">Outerwear</h3>
+                        class="category-card gradient-cream rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="jacket" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Outerwear</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 2]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="shirt" class="w-10 h-10 text-pink-700 mb-3"></i>
-                        <h3 class="font-semibold text-pink-900">Tops</h3>
+                        class="category-card gradient-rose rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="shirt" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Tops</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 3]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="trousers" class="w-10 h-10 text-blue-700 mb-3"></i>
-                        <h3 class="font-semibold text-blue-900">Trousers</h3>
+                        class="category-card gradient-mist rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="trousers" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Trousers</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 4]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-red-100 to-red-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="layers" class="w-10 h-10 text-red-700 mb-3"></i>
-                        <h3 class="font-semibold text-red-900">Set</h3>
+                        class="category-card gradient-cream rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="layers" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Set</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 5]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-rose-100 to-rose-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="shirt" class="w-10 h-10 text-rose-700 mb-3"></i>
-                        <h3 class="font-semibold text-rose-900">Dress</h3>
+                        class="category-card gradient-rose rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="shirt" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Dress</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 6]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-violet-100 to-violet-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="triangle" class="w-10 h-10 text-violet-700 mb-3"></i>
-                        <h3 class="font-semibold text-violet-900">Skirt</h3>
+                        class="category-card gradient-mist rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="triangle" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Skirt</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 7]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-green-100 to-green-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="footprints" class="w-10 h-10 text-green-700 mb-3"></i>
-                        <h3 class="font-semibold text-green-900">Footwear</h3>
+                        class="category-card gradient-cream rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="footprints" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Footwear</h3>
                     </div>
                 </a>
                 <a href="{{ route('shop.index', ['category' => 8]) }}" class="group">
                     <div
-                        class="category-card bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
-                        <i data-lucide="gem" class="w-10 h-10 text-purple-700 mb-3"></i>
-                        <h3 class="font-semibold text-purple-900">Accessories</h3>
+                        class="category-card gradient-rose rounded-lg p-6 text-center h-32 flex flex-col items-center justify-center">
+                        <i data-lucide="gem" class="w-10 h-10 mb-3"></i>
+                        <h3 class="font-semibold">Accessories</h3>
                     </div>
                 </a>
             </div>
@@ -224,7 +205,7 @@
                             </div>
                             @if($product->featured)
                                 <div
-                                    class="absolute top-2 right-2 px-2 py-1 text-[9px] font-medium rounded backdrop-blur bg-gradient-to-r from-yellow-400 to-orange-500 text-white">
+                                    class="absolute top-2 right-2 px-2 py-1 text-[9px] font-medium rounded backdrop-blur gradient-gold text-white">
                                     <i data-lucide="star" class="w-3 h-3 inline mr-0.5"></i>
                                     Featured
                                 </div>
@@ -403,19 +384,10 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="relative py-16 text-stone-800" style="
-    background-color: #CBBFA2;
-    background-image: repeating-linear-gradient(
-      90deg,
-      #a1b26c 0px,
-      #a1b26c 50px,
-      #94d6f2 50px,
-      #94d6f2 100px
-    );
-  ">
+    <section class="relative py-16 text-stone-800 hero-pattern hero-pattern-wide">
         <div class="relative z-10">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-3xl sm:text-4xl font-bold mb-6" style="color: #D65A48;">Ready to Find Your Vintage
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6" style="color: #982632;">Ready to Find Your Vintage
                     Treasure?</h2>
                 <p class="text-xl mb-8">
                     Join thousands of fashion lovers who are making sustainable choices every day

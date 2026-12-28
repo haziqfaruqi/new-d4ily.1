@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Order Confirmation - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -18,27 +19,27 @@
     <div class="mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
         @if($order->payment_method === 'toyyibpay')
         <!-- Success Banner -->
-        <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg p-6 mb-8">
+        <div class="gradient-forest text-white rounded-lg p-6 mb-8">
             <div class="flex items-center justify-center gap-4 text-center">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full">
                     <i data-lucide="check-circle" class="w-8 h-8"></i>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold mb-2">Payment Successful!</h1>
-                    <p class="text-purple-100">Thank you for your purchase. Payment processed via ToyyibPay.</p>
+                    <p class="text-white">Thank you for your purchase. Payment processed via ToyyibPay.</p>
                 </div>
             </div>
         </div>
         @else
         <!-- Order Confirmation Banner -->
-        <div class="bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg p-6 mb-8">
+        <div class="gradient-sage text-white rounded-lg p-6 mb-8">
             <div class="flex items-center justify-center gap-4 text-center">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full">
                     <i data-lucide="shopping-bag" class="w-8 h-8"></i>
                 </div>
                 <div>
                     <h1 class="text-2xl font-bold mb-2">Order Confirmed!</h1>
-                    <p class="text-green-100">Thank you for your purchase. Please complete bank transfer payment.</p>
+                    <p class="text-white">Thank you for your purchase. Please complete bank transfer payment.</p>
                 </div>
             </div>
         </div>

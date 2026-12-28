@@ -9,7 +9,7 @@
     ```
 3.  Install dependencies:
     ```bash
-    pip install -r requirements.txt
+    python -m pip install -r requirements.txt
     ```
 
 ## Running the Service
@@ -20,7 +20,7 @@ Start the FastAPI server:
 python main.py
 ```
 
-The service will run on `http://localhost:8000`.
+The service will run on `http://127.0.0.1:8001`.
 
 ## Endpoints
 

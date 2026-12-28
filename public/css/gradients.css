@@ -1,0 +1,61 @@
+.gradient-forest {
+    background: linear-gradient(135deg, #29483e, #172f29);
+}
+
+.gradient-sage {
+    background: linear-gradient(135deg, #506742, #314a39);
+}
+
+.gradient-red,
+.gradient-border::before {
+    background: linear-gradient(135deg, #b22e36, #801f32);
+}
+
+a.gradient-red:hover {
+    background: linear-gradient(135deg, #972534, #67182a);
+}
+
+.gradient-gold {
+    background: linear-gradient(135deg, #8c5318, #693b18);
+}
+
+.gradient-charcoal {
+    background: linear-gradient(135deg, #342e2a, #1f1b19);
+}
+
+.gradient-mist {
+    background: linear-gradient(135deg, #edf2e5, #ceddc5);
+    color: #29483e;
+}
+
+.gradient-cream {
+    background: linear-gradient(135deg, #fff8e9, #efdfbf);
+    color: #60431f;
+}
+
+.gradient-rose {
+    background: linear-gradient(135deg, #fbede7, #f0d4cf);
+    color: #812333;
+}
+
+.gradient-sidebar {
+    background: linear-gradient(180deg, #f5f4e9, #d6e1cd);
+}
+
+.gradient-paper,
+.gradient-row:hover {
+    background: linear-gradient(135deg, #fcfaf4, #eff3ea);
+}
+
+.hero-pattern {
+    --stripe-width: 40px;
+    background: repeating-linear-gradient(
+        90deg,
+        #d6dfc8 0 var(--stripe-width),
+        #fcf5e5 var(--stripe-width) 100px
+    );
+}
+
+.hero-pattern-wide {
+    --stripe-width: 50px;
+}

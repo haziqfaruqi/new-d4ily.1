@@ -167,7 +167,7 @@ class ShopController extends Controller
 
         // Get personalized recommendations from AI service
         try {
-            $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+            $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
             $response = Http::timeout(10)->post("{$aiServiceUrl}/recommend/for-user", [
                 'user_id' => $userId,
                 'limit' => 20
@@ -296,7 +296,7 @@ class ShopController extends Controller
     {
         // Try content-based recommendations first
         try {
-            $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+            $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
             $response = Http::timeout(5)->post("{$aiServiceUrl}/recommend/similar-items", [
                 'product_id' => $productId,
                 'limit' => $limit
@@ -319,7 +319,7 @@ class ShopController extends Controller
 
         // Fallback 1: Try brand and category-based recommendations
         try {
-            $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+            $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
             $response = Http::timeout(5)->post("{$aiServiceUrl}/recommend/brand-category", [
                 'product_id' => $productId,
                 'limit' => $limit
@@ -362,7 +362,7 @@ class ShopController extends Controller
     {
         // Try AI service first
         try {
-            $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+            $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
             $response = Http::timeout(10)->post("{$aiServiceUrl}/recommend/for-user", [
                 'user_id' => $userId,
                 'limit' => $limit
@@ -548,7 +548,7 @@ class ShopController extends Controller
     {
         // Try AI service first
         try {
-            $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+            $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
             $response = Http::timeout(10)->post("{$aiServiceUrl}/recommend/for-user", [
                 'user_id' => $userId,
                 'limit' => $limit
@@ -594,7 +594,7 @@ class ShopController extends Controller
         // Try AI service for each viewed product
         foreach ($recentInteractions->take(3) as $interaction) {
             try {
-                $aiServiceUrl = env('AI_SERVICE_URL', 'http://localhost:8000');
+                $aiServiceUrl = env('AI_SERVICE_URL', 'http://127.0.0.1:8001');
                 $response = Http::timeout(5)->post("{$aiServiceUrl}/recommend/similar-items", [
                     'product_id' => $interaction->product_id,
                     'limit' => 3

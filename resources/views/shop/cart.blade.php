@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -20,7 +21,7 @@
 
     <div class="mx-auto max-w-[1200px] px-8 py-8">
         <!-- Page Header -->
-        <div class="relative overflow-hidden p-8 rounded-2xl shadow-xl mb-8" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+        <div class="relative overflow-hidden p-8 rounded-2xl shadow-xl mb-8 gradient-forest">
             <!-- Decorative Elements -->
             <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
             <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
@@ -28,7 +29,7 @@
             <div class="relative z-10 flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-3 mb-2">
-                        <div class="px-3 py-1 bg-white/30 backdrop-blur rounded-full">
+                        <div class="px-3 py-1 bg-white/10 backdrop-blur rounded-full">
                             <span class="text-xs font-bold text-white">CART</span>
                         </div>
                         <div class="flex items-center gap-1">
@@ -63,7 +64,7 @@
                                         <img src="{{ $item->product->images[0] ?? 'https://via.placeholder.com/200' }}"
                                              alt="{{ $item->product->name }}"
                                              class="w-28 h-36 object-cover rounded-xl border-2 border-zinc-200 shadow-md">
-                                        <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                                        <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center shadow-lg gradient-red">
                                             <span class="text-xs font-bold text-white">{{ $item->quantity }}</span>
                                         </div>
                                     </div>
@@ -122,7 +123,7 @@
                 <div class="lg:col-span-1">
                     <div class="bg-white rounded-2xl border-2 border-zinc-200 shadow-xl p-6 sticky top-24">
                         <div class="flex items-center gap-2 mb-6">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center gradient-mist">
                                 <i data-lucide="receipt" class="w-4 h-4 text-stone-800"></i>
                             </div>
                             <h2 class="text-lg font-bold text-zinc-900">Order Summary</h2>
@@ -149,7 +150,7 @@
                                 <span class="font-bold text-zinc-900">RM{{ number_format($tax, 2) }}</span>
                             </div>
                             <div class="border-t-2 border-zinc-200 pt-3 mt-4">
-                                <div class="flex justify-between p-4 rounded-xl" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                                <div class="flex justify-between p-4 rounded-xl gradient-mist">
                                     <span class="font-bold text-stone-800">Total</span>
                                     <span class="font-extrabold text-xl text-stone-800">RM{{ number_format($total, 2) }}</span>
                                 </div>
@@ -172,13 +173,13 @@
             </div>
         @else
             <div class="text-center py-20">
-                <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                <div class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg gradient-sage">
                     <i data-lucide="shopping-cart" class="w-12 h-12 text-white"></i>
                 </div>
                 <h3 class="text-2xl font-bold text-zinc-900 mb-3">Your cart is empty</h3>
                 <p class="text-base text-zinc-600 mb-8">Add some items to get started on your sustainable fashion journey</p>
                 <a href="{{ route('shop.index') }}"
-                   class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white shadow-lg hover:shadow-xl transition-all" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                   class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white shadow-lg hover:shadow-xl transition-all gradient-red">
                     <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                     Start Shopping
                 </a>

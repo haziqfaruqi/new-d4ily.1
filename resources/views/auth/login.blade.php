@@ -6,22 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-        }
-
-        .hero-pattern {
-            background-color: #CBBFA2;
-            background-image: repeating-linear-gradient(
-                90deg,
-                #a6af89 0px,
-                #a6af89 40px,
-                #d5fdff 40px,
-                #d5fdff 100px
-            );
         }
 
         .floating {
@@ -43,7 +33,6 @@
             content: '';
             position: absolute;
             inset: -2px;
-            background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);
             border-radius: 1.6rem;
             z-index: -1;
         }
@@ -88,7 +77,7 @@
     <div class="hidden lg:flex lg:w-1/2 hero-pattern relative overflow-hidden border-t-[12px] border-dashed border-[#c53131]">
         <!-- Decorative Elements -->
         <div class="absolute top-20 left-20 w-32 h-32 bg-[#a6af89]/40 rounded-full blur-3xl floating"></div>
-        <div class="absolute bottom-32 right-32 w-40 h-40 bg-[#d5fdff]/40 rounded-full blur-3xl floating" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-32 right-32 w-40 h-40 bg-[#fcf5e5]/40 rounded-full blur-3xl floating" style="animation-delay: 1s;"></div>
         <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-[#c53131]/30 rounded-full blur-3xl floating" style="animation-delay: 2s;"></div>
         <div class="absolute bottom-20 left-1/4 w-28 h-28 bg-[#CBBFA2]/50 rounded-full blur-3xl floating" style="animation-delay: 0.5s;"></div>
 

@@ -8,6 +8,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -23,7 +24,7 @@
 
         <!-- Main Content -->
         <main class="flex-1 overflow-auto">
-            <header class="relative overflow-hidden px-8 py-8" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+            <header class="relative overflow-hidden px-8 py-8 gradient-forest">
                 <!-- Decorative Elements -->
                 <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                 <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
@@ -32,7 +33,7 @@
                     <div class="flex items-center justify-between">
                         <div class="max-w-2xl">
                             <div class="flex items-center gap-3 mb-2">
-                                <div class="px-3 py-1 bg-white/30 backdrop-blur rounded-full">
+                                <div class="px-3 py-1 bg-white/10 backdrop-blur rounded-full">
                                     <span class="text-xs font-bold text-white">ORDERS HUB</span>
                                 </div>
                                 <div class="flex items-center gap-1">
@@ -46,17 +47,17 @@
                         <div class="hidden lg:flex items-center gap-4">
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">{{ $stats['total_orders'] ?? 0 }}</p>
-                                <p class="text-xs text-white/70">Total</p>
+                                <p class="text-xs text-white">Total</p>
                             </div>
                             <div class="w-px h-12 bg-white/30"></div>
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">{{ $stats['pending_orders'] ?? 0 }}</p>
-                                <p class="text-xs text-white/70">Pending</p>
+                                <p class="text-xs text-white">Pending</p>
                             </div>
                             <div class="w-px h-12 bg-white/30"></div>
                             <div class="text-center px-6 py-3 bg-white/20 backdrop-blur rounded-xl">
                                 <p class="text-2xl font-bold text-white">RM{{ number_format($stats['total_revenue'] ?? 0, 0) }}</p>
-                                <p class="text-xs text-white/70">Revenue</p>
+                                <p class="text-xs text-white">Revenue</p>
                             </div>
                         </div>
                     </div>
@@ -133,7 +134,7 @@
                 <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm">
-                            <thead class="bg-gradient-to-r from-zinc-50 to-[#fafaf9]">
+                            <thead class="gradient-paper">
                                 <tr>
                                     <th class="px-5 py-4 text-left font-semibold text-zinc-700">Order ID</th>
                                     <th class="px-5 py-4 text-left font-semibold text-zinc-700">Customer</th>
@@ -152,8 +153,7 @@
                                                                 </td>
                                                                 <td class="px-5 py-4">
                                                                     <div class="flex items-center gap-3">
-                                                                        <div class="h-10 w-10 rounded-full flex items-center justify-center text-sm font-bold text-white"
-                                                                            style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                                                                        <div class="h-10 w-10 rounded-full flex items-center justify-center text-sm font-bold text-white gradient-sage">
                                                                             {{ substr($order->user->name, 0, 1) }}
                                                                         </div>
                                                                         <div>
@@ -213,7 +213,7 @@
     <!-- Order Details Modal -->
     <div id="orderModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="p-6 border-b border-zinc-200 flex items-center justify-between" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+            <div class="p-6 border-b border-zinc-200 flex items-center justify-between gradient-forest">
                 <h2 class="text-lg font-semibold text-white">Order Details</h2>
                 <button onclick="closeModal()" class="text-white/80 hover:text-white transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -280,13 +280,13 @@
                         </div>
                     </div>
 
-                    <div class="p-4 bg-gradient-to-r from-[#a6af89]/10 to-[#d5fdff]/10 rounded-xl">
+                    <div class="p-4 gradient-paper rounded-xl">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-xs text-zinc-500 mb-1">Total Amount</p>
+                                <p class="text-xs text-zinc-600 mb-1">Total Amount</p>
                                 <p class="text-2xl font-bold text-zinc-900">RM${parseFloat(order.total_price).toFixed(2)}</p>
                             </div>
-                            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center gradient-red">
                                 <i data-lucide="dollar-sign" class="w-6 h-6 text-white"></i>
                             </div>
                         </div>

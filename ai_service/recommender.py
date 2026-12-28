@@ -49,9 +49,9 @@ def get_brand_category_recommendations(product_id, top_n=5):
 
     # Get the product's details
     query = """
-        SELECT id, name, description, brand, category_id, price, condition
+        SELECT id, name, description, brand, category_id, price, `condition`
         FROM products
-        WHERE id = ?
+        WHERE id = %s
     """
     cursor = conn.cursor()
     cursor.execute(query, (product_id,))
@@ -65,9 +65,9 @@ def get_brand_category_recommendations(product_id, top_n=5):
 
     # Get all products for comparison
     query = """
-        SELECT id, name, description, brand, category_id, price, condition
+        SELECT id, name, description, brand, category_id, price, `condition`
         FROM products
-        WHERE id != ? AND stock > 0
+        WHERE id != %s AND stock > 0
     """
     cursor.execute(query, (product_id,))
     candidates = cursor.fetchall()
@@ -189,7 +189,7 @@ def get_user_content_recommendations(user_id, top_n=5):
     # Get products the user has viewed
     query = """
         SELECT product_id FROM interactions
-        WHERE user_id = ? AND type = 'view'
+        WHERE user_id = %s AND type = 'view' AND product_id IS NOT NULL
         ORDER BY created_at DESC
         LIMIT 5
     """
@@ -205,7 +205,7 @@ def get_user_content_recommendations(user_id, top_n=5):
             LEFT JOIN interactions i ON p.id = i.product_id
             GROUP BY p.id
             ORDER BY COUNT(i.id) DESC
-            LIMIT ?
+            LIMIT %s
         """
         cursor.execute(query, (top_n,))
         product_ids = [row[0] for row in cursor.fetchall()]
@@ -218,7 +218,7 @@ def get_user_content_recommendations(user_id, top_n=5):
             recommendations.update(similar)
 
         # Remove products user has already viewed
-        query = "SELECT product_id FROM interactions WHERE user_id = ?"
+        query = "SELECT product_id FROM interactions WHERE user_id = %s AND product_id IS NOT NULL"
         cursor.execute(query, (user_id,))
         viewed_ids = set(row[0] for row in cursor.fetchall())
 
@@ -226,6 +226,8 @@ def get_user_content_recommendations(user_id, top_n=5):
 
         if len(recommendations) < top_n:
             # Get additional popular products to fill the gap
+            excluded_ids = list(viewed_ids | set(viewed_products) | set(recommendations))
+            placeholders = ','.join(['%s'] * len(excluded_ids))
             query = """
                 SELECT p.id
                 FROM products p
@@ -233,10 +235,10 @@ def get_user_content_recommendations(user_id, top_n=5):
                 WHERE p.id NOT IN ({})
                 GROUP BY p.id
                 ORDER BY COUNT(i.id) DESC
-                LIMIT ?
-            """.format(','.join(['?' for _ in viewed_products] + [top_n - len(recommendations)]))
+                LIMIT %s
+            """.format(placeholders)
 
-            cursor.execute(query, viewed_products + [top_n - len(recommendations)])
+            cursor.execute(query, excluded_ids + [top_n - len(recommendations)])
             additional = [row[0] for row in cursor.fetchall()]
             recommendations.extend(additional)
 

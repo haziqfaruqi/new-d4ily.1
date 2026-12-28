@@ -9,6 +9,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -24,7 +25,7 @@
             <aside class="hidden lg:block w-64 flex-shrink-0">
                 <div class="sticky top-24">
                     <!-- Vibrant Sidebar -->
-                    <div class="rounded-2xl shadow-lg overflow-hidden" style="background: linear-gradient(180deg, #d5fdff 0%, #a6af89 100%);">
+                    <div class="rounded-2xl shadow-lg overflow-hidden gradient-sidebar">
                         <div class="p-5 border-b border-white/20">
                             <div class="flex items-center gap-2 mb-1">
                                 <i data-lucide="sliders-horizontal" class="w-5 h-5 text-stone-800"></i>
@@ -152,16 +153,16 @@
             </aside>
 
             <main class="flex-1">
-                @if(isset($recommendedProducts) && $recommendedProducts->count() > 0 && !$request->hasAny(['search', 'category', 'condition', 'min_price', 'max_price', 'sort']))
-                    <div class="mb-8 relative overflow-hidden p-6 rounded-2xl shadow-xl" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 50%, #c53131 100%);">
+                @if(isset($recommendedProducts) && $recommendedProducts->count() > 0 && !request()->hasAny(['search', 'category', 'condition', 'min_price', 'max_price', 'sort']))
+                    <div class="mb-8 relative overflow-hidden p-6 rounded-2xl shadow-xl gradient-forest">
                         <!-- Decorative Elements -->
                         <div class="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
                         <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
 
                         <div class="relative z-10">
                             <div class="flex items-center gap-3 mb-4">
-                                <div class="p-2 bg-white/30 backdrop-blur rounded-lg">
-                                    <i data-lucide="sparkles" class="w-5 h-5 text-stone-800"></i>
+                                <div class="p-2 bg-white/10 backdrop-blur rounded-lg">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
                                 </div>
                                 <h2 class="text-xl font-bold text-white">Recommended For You</h2>
                             </div>
@@ -177,7 +178,7 @@
                                                 {{ ucfirst($product->condition) }}
                                             </div>
                                         </div>
-                                        <h3 class="text-xs font-bold text-white group-hover:text-stone-800 transition-colors line-clamp-2 leading-tight">
+                                        <h3 class="text-xs font-bold text-white group-hover:text-amber-100 transition-colors line-clamp-2 leading-tight">
                                             {{ $product->name }}
                                         </h3>
                                         <p class="text-sm font-bold text-white mt-0.5">RM{{ number_format($product->price, 2) }}</p>
@@ -216,7 +217,7 @@
 
                 @if($products->isEmpty())
                     <div class="text-center py-16">
-                        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center gradient-sage">
                             <i data-lucide="search-x" class="w-10 h-10 text-white"></i>
                         </div>
                         <h3 class="text-lg font-bold text-zinc-900 mb-2">No items found</h3>
@@ -231,7 +232,7 @@
                                 <div class="relative aspect-[3/4] overflow-hidden rounded-xl border-2 border-zinc-200 bg-zinc-100 mb-3 shadow-md hover:shadow-xl transition-all duration-300">
                                     <img src="{{ $product->images[0] ?? 'https://via.placeholder.com/400' }}" alt="{{ $product->name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                                     @if($product->featured)
-                                        <div class="absolute top-2 left-2 px-2 py-1 text-xs font-bold rounded-lg" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%); color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                                        <div class="absolute top-2 left-2 px-2 py-1 text-xs font-bold rounded-lg gradient-red" style="color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
                                             ⭐ Featured
                                         </div>
                                     @endif

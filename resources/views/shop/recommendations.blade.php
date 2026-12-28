@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personalized Recommendations - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -48,7 +49,7 @@
         <!-- Header -->
         <div class="mb-8">
             <div class="flex items-center gap-3 mb-3">
-                <div class="p-2 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600">
+                <div class="p-2 rounded-lg gradient-forest">
                     <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
                 </div>
                 <div>
@@ -122,7 +123,7 @@
                             <img src="{{ $product->images[0] ?? 'https://via.placeholder.com/400' }}" alt="{{ $product->name }}"
                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div
-                                class="absolute top-2 left-2 px-2 py-0.5 text-[10px] font-medium rounded backdrop-blur bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                                class="absolute top-2 left-2 px-2 py-0.5 text-[10px] font-medium rounded backdrop-blur gradient-sage text-white">
                                 <i data-lucide="sparkles" class="w-3 h-3 inline mr-1"></i>
                                 For You
                             </div>

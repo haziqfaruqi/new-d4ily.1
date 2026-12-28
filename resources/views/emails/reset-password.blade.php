@@ -12,7 +12,7 @@
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
                     <!-- Header -->
                     <tr>
-                        <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 40px 30px; text-align: center;">
+                        <td style="background-color: #29483e; background-image: linear-gradient(135deg, #29483e, #172f29); padding: 40px 40px 30px; text-align: center;">
                             <div style="width: 60px; height: 60px; background-color: #18181b; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
                                 <span style="font-size: 24px; font-weight: bold; color: #ffffff;">d1</span>
                             </div>

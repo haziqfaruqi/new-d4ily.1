@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $product->name }} - D4ily.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/gradients.css') }}">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -52,7 +53,7 @@
                             </div>
                         @endif
                         @if($product->featured)
-                            <div class="absolute top-4 left-4 px-3 py-1.5 text-sm font-bold rounded-lg shadow-md" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%); color: white;">
+                            <div class="absolute top-4 left-4 px-3 py-1.5 text-sm font-bold rounded-lg shadow-md gradient-red" style="color: white;">
                                 ⭐ Featured
                             </div>
                         @endif
@@ -113,7 +114,7 @@
                 </div>
 
                 <!-- Price Card -->
-                <div class="relative overflow-hidden rounded-2xl p-6 mb-6 shadow-lg" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                <div class="relative overflow-hidden rounded-2xl p-6 mb-6 shadow-lg gradient-mist">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
                     <div class="relative z-10 flex items-center justify-between">
                         <div>
@@ -197,7 +198,7 @@
 
                     <!-- Find Similar Item Button -->
                     <button id="find-similar-btn" onclick="toggleSimilarItems()"
-                        class="w-full transition-all flex items-center justify-center gap-2 text-sm font-bold text-white h-12 rounded-xl shadow-lg hover:shadow-xl" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%);">
+                        class="w-full transition-all flex items-center justify-center gap-2 text-sm font-bold text-white h-12 rounded-xl shadow-lg hover:shadow-xl gradient-red">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                         <span id="similar-btn-text">Find Similar Items</span>
                     </button>
@@ -214,7 +215,7 @@
                     <!-- Section Header -->
                     <div class="mb-8">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center gradient-mist">
                                 <i data-lucide="award" class="w-5 h-5 text-stone-800"></i>
                             </div>
                             <h2 class="text-2xl font-bold text-zinc-900">More from {{ $product->brand }}</h2>
@@ -243,18 +244,18 @@
                                         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
 
                                     <!-- Similarity Badge -->
-                                    <div class="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%); color: white;">
+                                    <div class="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md gradient-red" style="color: white;">
                                         {{ round($similarityScore) }}% Match
                                     </div>
 
                                     @if($brandProduct->category_id === $product->category_id)
-                                        <div class="absolute top-3 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%); color: white;">
+                                        <div class="absolute top-3 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md gradient-sage" style="color: white;">
                                             ✓ Same Category
                                         </div>
                                     @endif
 
                                     @if($brandProduct->featured)
-                                        <div class="absolute bottom-14 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white;">
+                                        <div class="absolute bottom-14 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md gradient-gold" style="color: white;">
                                             ⭐ Featured
                                         </div>
                                     @endif
@@ -284,7 +285,7 @@
                     <!-- Section Header -->
                     <div class="mb-8">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #a6af89 0%, #d5fdff 100%);">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center gradient-mist">
                                 <i data-lucide="layout-grid" class="w-5 h-5 text-stone-800"></i>
                             </div>
                             <h2 class="text-2xl font-bold text-zinc-900">More {{ $product->category->name }}</h2>
@@ -301,7 +302,7 @@
                                         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
 
                                     @if($categoryProduct->featured)
-                                        <div class="absolute top-3 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md" style="background: linear-gradient(135deg, #c53131 0%, #D65A48 100%); color: white;">
+                                        <div class="absolute top-3 right-3 px-2.5 py-1 text-xs font-bold rounded-lg shadow-md gradient-red" style="color: white;">
                                             ⭐ Featured
                                         </div>
                                     @endif
